@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biteback Bites</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="logo-text">Biteback Bites</div>
+
+<!-- Rainbow drip bar ONLY (no drops) -->
+<div class="drip-wrapper">
+  <svg class="drip-svg" viewBox="0 0 1440 140" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="rainbowDrip" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#ff4d6d"/>
+        <stop offset="25%" stop-color="#ff9f1c"/>
+        <stop offset="50%" stop-color="#ffd93d"/>
+        <stop offset="75%" stop-color="#6bcB77"/>
+        <stop offset="100%" stop-color="#4d96ff"/>
+      </linearGradient>
+    </defs>
+    <path fill="url(#rainbowDrip)" d="M0,40 
+      C150,90 250,10 360,50 
+      C470,90 580,20 690,60 
+      C800,100 910,30 1020,70 
+      C1130,110 1240,40 1440,80 
+      L1440,140 L0,140 Z">
+    </path>
+  </svg>
+</div>
+
+<nav>
+  <a onclick="showPage('home')">Home</a>
+  <a onclick="showPage('about')">About</a>
+  <a onclick="showPage('bundles')">Bundles</a>
+  <a onclick="showPage('cart')" id="realCartBtn">
+    Cart (<span id="cartCount">0</span>)
+  </a>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="active">
+  <div id="productContainer"></div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="about-text">
+    <h2>About BiteBack Bites</h2>
+    <p>At BiteBack Bites, we believe candy should be more than just a quick sugar rush — it should be something you can actually feel good about enjoying.</p>
+    <p>BiteBack Bites was built with one clear goal in mind: to deliver gummies that taste amazing while being made with more thoughtful ingredients.</p>
+    <p>Reliability is at the heart of everything we do. From sourcing ingredients to packaging, we’re committed to consistency and trust.</p>
+  </div>
+  <div class="about-image">
+    <img src="images/Bag mix.png" alt="BiteBack Bites Candy">
+  </div>
+</section>
+
+<!-- PREMADE BUNDLES -->
+<section id="bundles">
+  <h2>Bundles</h2>
+  <p>Can’t pick just one flavor? Grab a bundle and mix your favorites.</p>
+  <div class="bundle-slider">
+    <div class="bundle-track" id="bundleTrack"></div>
+  </div>
+</section>
+
+<!-- CART -->
+<section id="cart">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <div class="checkout-area">
+    <div id="totalPrice">Total: $0.00</div>
+    <button onclick="checkout()">Proceed to Checkout</button>
+  </div>
+</section>
+
+<footer>
+  © 2026 Biteback Bites
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <img id="modalImg">
+    <h3 id="modalTitle"></h3>
+    <p><strong>$5.99</strong></p>
+    <button onclick="addItemToCart({title: currentProduct.name, price: 5.99})">
+      Add to Cart
+    </button>
+    <br><br>
+    <button onclick="closeModal()">Close</button>
+  </div>
+</div>
+
+
+<script src="script.js"></script>
+</body>
+</html>
